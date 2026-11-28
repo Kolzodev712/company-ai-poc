@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A guide to reading reports, inspect output, and read-only replay, with a recorded denied fixture run.
+
 ## [0.1.0] - 2026-11-28
 
 First public reference-implementation release. A local Rust crate, `company-ai`, with `publish = false`.
