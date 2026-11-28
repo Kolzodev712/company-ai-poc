@@ -432,6 +432,70 @@ fn malformed_unknown_invalid_and_oversized_fail() {
 }
 
 #[test]
+fn fixture_enforces_the_exact_result_byte_limit() {
+    let scratch = Scratch::new();
+    let bundle_path = write_bundle(scratch.path(), None, |document| {
+        document["resources"]["demo-service-a"]["fixture"]["path"] =
+            json!("synthetic-boundary.json");
+    });
+    let bundle = load_bundle(&bundle_path).unwrap();
+    let max_bytes = usize::try_from(bundle.limits().max_result_bytes).unwrap();
+    let diagnostic = json!({
+        "service": "demo-service-a",
+        "timestamp": "2026-11-25T12:00:00Z",
+        "status": "degraded",
+        "recent_error_count": 1,
+        "recent_deployment_id": "synthetic-boundary-deploy"
+    });
+    let mut content = serde_json::to_vec(&diagnostic).unwrap();
+    assert!(content.len() < max_bytes);
+    let system = company_ai::SystemClock::new();
+
+    for (name, bytes, expected_status) in [
+        ("exact", max_bytes, "succeeded"),
+        ("over", max_bytes + 1, "failed"),
+    ] {
+        let output = scratch.path().join(name);
+        let fixture_dir = output.join("fixtures");
+        fs::create_dir_all(&fixture_dir).unwrap();
+        // Pad the raw JSON with whitespace while keeping field lengths unchanged.
+        content.resize(bytes, b' ');
+        fs::write(fixture_dir.join("synthetic-boundary.json"), &content).unwrap();
+
+        let adapter = company_ai::FixtureAdapter::new(fixture_dir);
+        let mut store = Store::open(output.join("state.sqlite"), false).unwrap();
+        let mut worker = company_ai::ScriptedWorker::new(Script::Investigate);
+        let outcome = company_ai::Runtime::new(
+            &mut store,
+            &bundle,
+            &adapter,
+            &mut worker,
+            output.join("reports"),
+            investigator(false),
+            &system,
+        )
+        .unwrap()
+        .handle_event(event(
+            "evt-boundary",
+            "demo-service-a",
+            "Synthetic boundary fixture.",
+        ))
+        .unwrap();
+        assert_eq!(outcome.status, expected_status, "fixture size: {bytes}");
+
+        let evidence = store.evidence(&outcome.run_id).unwrap();
+        if bytes == max_bytes {
+            assert_eq!(evidence.len(), 1);
+            let source: serde_json::Value = serde_json::from_str(&evidence[0].source_json).unwrap();
+            assert_eq!(source["byte_length"], bytes);
+        } else {
+            assert_eq!(outcome.failure_code.as_deref(), Some("oversized"));
+            assert!(evidence.is_empty());
+        }
+    }
+}
+
+#[test]
 fn timeout_denial_and_budget_do_not_succeed() {
     let scratch = Scratch::new();
     let bundle = write_bundle(scratch.path(), None, |document| {
