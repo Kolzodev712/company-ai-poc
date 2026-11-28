@@ -29,6 +29,8 @@ The scripted worker and fixture adapter complete the example investigation witho
 - Replay does not re-execute the model.
 - One real provider was integrated. Fixture versus S3 shows the interface. It does not show interoperability between two live providers.
 
+See [Reading a run](reading-a-run.md) for examples of the evidence and limitations shown in a recorded report.
+
 ## Proposed cursor-hub follow-ups
 
 These are design-only proposals. They were not applied to cursor-hub, and this project does not depend on them.

@@ -72,6 +72,8 @@ Without `--hub`, `validate` checks the bundle, skill, fixtures, and config, and 
 
 `inspect` prints the run record: identity, policy version, bundle fingerprint, budget limits and use, every authorization decision with its reason, and evidence ids. `replay` reads the same recorded history from a read-only database handle and reports `external_calls: 0`. `export` writes the JSON and Markdown report paths. `inspect` also marks a run left in `running` as `interrupted`.
 
+[Reading a run](docs/reading-a-run.md) explains the report and history fields using recorded authorized and denied fixture runs.
+
 ## Architecture at a glance
 
 One local Rust process with four responsibilities: governance, a security broker, a tooling gateway, and a runtime. The solid arrows are the default fixture path. Dashed arrows do not run unless the operator names that live adapter and passes `--live`. A missing live setting is a setup error. The process does not fall back to fixtures.

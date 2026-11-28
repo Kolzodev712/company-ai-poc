@@ -1,0 +1,71 @@
+{
+  "adapters": {
+    "service": "fixture",
+    "service_transport": "local_files",
+    "worker": "scripted",
+    "worker_transport": "script"
+  },
+  "authorization_decisions": [
+    {
+      "allowed": false,
+      "decision_id": "dec_8ff3c0bb7dee4afe9dca47d387d86ed7",
+      "operation": "diagnostics.read",
+      "policy_version": "2026.11.25.1",
+      "reason": "resource_not_allowed",
+      "resource_alias": "demo-service-b",
+      "target": null
+    }
+  ],
+  "company_ai_version": "0.1.0",
+  "completion": {
+    "checks": [
+      {
+        "name": "same_run_evidence_references",
+        "passed": true
+      },
+      {
+        "name": "required_diagnostics_read",
+        "passed": false
+      }
+    ],
+    "failure_code": "missing_evidence",
+    "passed": false
+  },
+  "event_id": "evt-demo-service-a-001",
+  "failure_code": "missing_evidence",
+  "failure_detail": "missing_evidence",
+  "governance": {
+    "bundle_fingerprint": "6a4a3ab7eb576a011bfb519ee228a782a5959dd372917c876ada4380119d7454",
+    "bundle_id": "company-ai-poc-diagnostics",
+    "bundle_version": "1.0.0",
+    "cursor_hub_commit": "14b375bbc77c0dfb15d03cb26f1231c3b5d5d0da",
+    "cursor_hub_repository": "https://github.com/Kolzodev712/cursor-hub",
+    "mission_id": "diagnostic-investigation",
+    "policy_version": "2026.11.25.1",
+    "workflow_id": "diagnostic-investigation"
+  },
+  "identity": "investigator",
+  "limitations": [
+    "Structural validation and resolvable evidence references do not prove that the diagnosis is true. Recorded facts are the diagnostic fields that were stored. Hypotheses are model output and are not facts. A content hash, an S3 ETag, or a fixture filename is not authentication. Configured identities are trusted-runtime labels, not cryptographic workload credentials.",
+    "Service mode is fixture. This run does not prove live service connectivity.",
+    "Worker mode is scripted. This run does not prove model participation."
+  ],
+  "model_id": null,
+  "model_report": {
+    "evidence_ids": [],
+    "hypotheses": [
+      "No hypothesis is supported without the required evidence."
+    ],
+    "missing": [
+      "The required diagnostic snapshot is missing."
+    ],
+    "observations": [
+      "No diagnostic document was read."
+    ]
+  },
+  "recorded_facts": [],
+  "run_id": "run_b6910aa6712e43008dda36f1129d3e50",
+  "service_mode": "fixture",
+  "status": "failed",
+  "worker_mode": "scripted"
+}

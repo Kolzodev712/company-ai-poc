@@ -1,0 +1,63 @@
+{
+  "budget": {
+    "limits": {
+      "max_duration_seconds": 30,
+      "max_input_bytes": 65536,
+      "max_model_turns": 6,
+      "max_output_tokens": 512,
+      "max_provider_attempts": 4,
+      "max_result_bytes": 8192,
+      "max_tool_proposals": 4,
+      "max_transient_retries": 1,
+      "request_timeout_seconds": 5
+    },
+    "used": {
+      "model_turns": 2,
+      "provider_attempts": 0,
+      "tool_proposals": 1
+    }
+  },
+  "bundle_fingerprint": "6a4a3ab7eb576a011bfb519ee228a782a5959dd372917c876ada4380119d7454",
+  "decisions": [
+    {
+      "allowed": false,
+      "decision_id": "dec_8ff3c0bb7dee4afe9dca47d387d86ed7",
+      "operation": "diagnostics.read",
+      "policy_version": "2026.11.25.1",
+      "reason": "resource_not_allowed",
+      "resource_alias": "demo-service-b"
+    }
+  ],
+  "event_id": "evt-demo-service-a-001",
+  "evidence_ids": [],
+  "failure_code": "missing_evidence",
+  "failure_detail": "missing_evidence",
+  "identity": "investigator",
+  "model_id": null,
+  "policy_version": "2026.11.25.1",
+  "report_json_path": "/workspace/var/codex-audit/reports/run_b6910aa6712e43008dda36f1129d3e50.json",
+  "report_md_path": "/workspace/var/codex-audit/reports/run_b6910aa6712e43008dda36f1129d3e50.md",
+  "run_id": "run_b6910aa6712e43008dda36f1129d3e50",
+  "service_mode": "fixture",
+  "status": "failed",
+  "steps": [
+    {
+      "finished_at": "2026-11-28T11:55:47Z",
+      "kind": "model_turn",
+      "seq": 1,
+      "started_at": "2026-11-28T11:55:47Z",
+      "status": "succeeded",
+      "step_id": "step_2f8c7fef5fa64a60bc387125cc0762dc"
+    },
+    {
+      "finished_at": "2026-11-28T11:55:47Z",
+      "kind": "model_turn",
+      "seq": 2,
+      "started_at": "2026-11-28T11:55:47Z",
+      "status": "succeeded",
+      "step_id": "step_4ef5d88bef5e4709b3457809daa57beb"
+    }
+  ],
+  "view": "inspect",
+  "worker_mode": "scripted"
+}
